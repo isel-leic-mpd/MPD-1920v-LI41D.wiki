@@ -1,6 +1,7 @@
 - [Aula 01 - Apresentação](#aula-01---apresenta%c3%a7%c3%a3o)
 - [Aula 02 - Evolução no desenvolvimento de software](#aula-02---evolu%c3%a7%c3%a3o-no-desenvolvimento-de-software)
 - [Aula 03 - Desenho de uma aplicação que apresenta informação meteorológica](#aula-03---desenho-de-uma-aplica%c3%a7%c3%a3o-que-apresenta-informa%c3%a7%c3%a3o-meteorol%c3%b3gica)
+- [Aula 04 - Desenho de uma aplicação que apresenta informação meteorológica - Continuação](#aula-04---desenho-de-uma-aplica%c3%a7%c3%a3o-que-apresenta-informa%c3%a7%c3%a3o-meteorol%c3%b3gica---continua%c3%a7%c3%a3o)
 
 ---
 
@@ -105,3 +106,31 @@ _06-03-2020 (14:00/15h30 - G.0.15)_
 - [Weather API](https://www.worldweatheronline.com/developer/api/docs/historical-weather-api.aspx)
 
 ---
+
+# Aula 04 - Desenho de uma aplicação que apresenta informação meteorológica - Continuação
+
+_09-03-2020 (15:30/18h30 - G.0.15)_
+
+- Continuação do desenho da aplicação para obtenção de dados meteorológicos:
+  - Desenho da classe `DailyWeatherInfo` para representarem os dados retornados pela API
+  - Definição da interface `WeatherApi` 
+    - Definição do método `public Iterable<WeatherInfo> pastWeather(LocalDate fromDate, LocalDate toDate, String location)`
+  - Desenho da classe `WorldWeatherOnlineApi` que implementa `WeatherApi` e que tem a responsabilidade de acesso aos dados da World Weather API
+
+  - Classe `WeatherSearch`renomeada para `WeatherQueries`
+    - Passa a receber no construtor uma implementação de `WeatherApi` - Injeção de dependências
+    - Definição dos métodos:
+      - `public Iterable<Integer> getMaxTemperatures(LocalDate fromDate, LocalDate toDate, String location)`
+      - `Iterable<DailyWeatherInfo> getDailyWeatherInfoWithMaxTemperaturesAbove(LocalDate fromDate, LocalDate toDate, String location, int thresholdTemp)`
+  - Teste à implementação dos métodos de `WeatherQueries` na classe `WeatherQueriesTest`
+    - Definição da classe `MemoryWeatherApi` com uma implementação em memória da interface `WeatherApi` para uso exclusivo nos testes.
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1920v-LI41D/commit/6c5e78e625d80100e6b5f9aec82679f1a8790f2b)
+- [Weather API](https://www.worldweatheronline.com/developer/api/docs/historical-weather-api.aspx)
+
+---
+
