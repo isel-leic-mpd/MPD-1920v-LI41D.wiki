@@ -1,5 +1,6 @@
 - [Aula 01 - Apresentação](#aula-01---apresenta%c3%a7%c3%a3o)
 - [Aula 02 - Evolução no desenvolvimento de software](#aula-02---evolu%c3%a7%c3%a3o-no-desenvolvimento-de-software)
+- [Aula 03 - Desenho de uma aplicação que apresenta informação meteorológica](#aula-03---desenho-de-uma-aplica%c3%a7%c3%a3o-que-apresenta-informa%c3%a7%c3%a3o-meteorol%c3%b3gica)
 
 ---
 
@@ -62,5 +63,45 @@ _02-03-2020 (17:00/18h30 - G.0.15)_
 
 - [Design patterns](https://en.wikipedia.org/wiki/Design_Patterns)
 - Princípios [SOLID](https://en.wikipedia.org/wiki/SOLID)
+
+---
+
+# Aula 03 - Desenho de uma aplicação que apresenta informação meteorológica
+
+_06-03-2020 (14:00/15h30 - G.0.15)_
+
+- Aplicações com fonte de dados, e.g. Base de Dados, ficheiros, Web API, ou outra.
+- Distinção entre Web APP (`->` GUI) e Web API (`->` dados em Json, XML, CSV, ou outro)
+
+---
+
+- Exemplo de utilização da [Weather Web API](https://www.worldweatheronline.com/developer/api/historical-weather-api.aspx)
+
+- Objetivo da aplicação:
+  - Poder fazer *queries* sobre informação meteorológica
+    - 1º objetivo: Obter temperaturas máximas entre duas datas em numa dada localização
+  - Desenho da aplicação
+    - Abordagem Test Driven Development (TDD)
+      - Classe de testes: `WeatherQueriesTest`
+      - Classe com os *queries*: `WeatherSearch`
+
+- Desenho de testes unitários
+  - Servem como especificação formal dos requisitos do código
+  - Normalmente levam a um melhor "desenho" do código, uma vez que o código tem que ser testável isoladamente.
+  - Se realizados antes do código podem servir para influenciar o próprio desenho do código a testar
+  - Deve testar o código nas situações de utilização correta e incorreta
+  - As verificações (asserções) devem ser mais específicas ou genéricas, consoante o código/dados a testar está totalmente no controlo de quem o testa ou não
+  - O desenho dos testes deve respeitar os seguintes princípios para cada teste:
+    - São automáticos (não requerem qualquer intervenção humana)
+    - Podem correr isoladamente
+    - É independente de outros testes
+    - É independente da ordem com que os testes correm
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1920v-LI41D/commit/fe99da84b94738696918bdedc1799062c746bf27)
+- [Weather API](https://www.worldweatheronline.com/developer/api/docs/historical-weather-api.aspx)
 
 ---
