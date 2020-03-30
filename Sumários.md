@@ -2,6 +2,7 @@
 - [Aula 02 - Evolução no desenvolvimento de software](#aula-02---evolu%c3%a7%c3%a3o-no-desenvolvimento-de-software)
 - [Aula 03 - Desenho de uma aplicação que apresenta informação meteorológica](#aula-03---desenho-de-uma-aplica%c3%a7%c3%a3o-que-apresenta-informa%c3%a7%c3%a3o-meteorol%c3%b3gica)
 - [Aula 04 - Desenho de uma aplicação que apresenta informação meteorológica - Continuação](#aula-04---desenho-de-uma-aplica%c3%a7%c3%a3o-que-apresenta-informa%c3%a7%c3%a3o-meteorol%c3%b3gica---continua%c3%a7%c3%a3o)
+- [Aula 05 - Injeção de dependências via construtor. PD *Strategy* e *Template Method*. Queries naif; _Behavior Parameterization_](#aula-05---inje%c3%a7%c3%a3o-de-depend%c3%aancias-via-construtor-pd-strategy-e-template-method-queries-naif-behavior-parameterization)
 
 ---
 
@@ -131,6 +132,66 @@ _09-03-2020 (15:30/18h30 - G.0.15)_
 
 - [Código da aula](https://github.com/isel-leic-mpd/MPD-1920v-LI41D/commit/6c5e78e625d80100e6b5f9aec82679f1a8790f2b)
 - [Weather API](https://www.worldweatheronline.com/developer/api/docs/historical-weather-api.aspx)
+
+---
+
+# Aula 05 - Injeção de dependências via construtor. PD *Strategy* e *Template Method*. Queries naif; _Behavior Parameterization_
+
+_23-03-2020 (15:30/18h30 - Zoom)_
+
+
+- Padrão de Desenho **Strategy** -- Cada estratégia concreta fornece uma implementação de `Request`.
+- Interface `Request` como base de `MockRequest` e `HttpRequest`.
+- Colocação em `HttpRequest` a concretização do pedido HTTP.
+- Implementação de um `MockRequest` que simula o pedido HTTP lendo de um ficheiro.
+  
+- **Injeção de Dependência** via construtor.
+- Divisão entre Domínio e código utilitário: `package pt.isel.leic.mpd.v1819.li51n.weatherapi` e `pt.isel.leic.mpd.v1819.li51n.utils`.
+
+- Eliminação de código repetido entre os métodos `getLines()` de `HttpRequest` e `MockRequest`
+- _Refactoring_ com aplicação do padrão de desenho **Template Method**:
+  - Nova classe `BaseRequest` com método `getLines()` -- **método template** com o esqueleto do algoritmo comum a todas as políticas de obtenção de `InputStream`;
+  - Duas especializações que implementam o método abstrato `openStream()` com a parte variável do algoritmo -- **método gancho** -- obtendo o `InputStream` a partir de um `URL` ou de um ficheiro.
+
+---
+
+- Execução de queries sobre o histórico do tempo em Fevereiro de 2019:
+   1. Filtrar os dias em que esteve a temperatura máxima e mínima acima, abaixo e entre os valores passados como parâmetro:
+      - `getMaxTemperatures`
+      - `getDailyWeatherInfoWithMaxTemperaturesAbove`
+      - `getDailyWeatherInfoWithMaxTemperaturesBetween`
+      - `getDailyWeatherInfoWithMinTemperaturesAbove`
+      - `getDailyWeatherInfoWithMinTemperaturesBetween`
+   2. Abstração sobre o critério de pesquisa através de uma interface -- `Filter<T>`
+- Distinção entre parametrização de **valor** vs **comportamento**
+- Introdução à técnica de **Behavior Parameterization** (Cap 2 -- Modern Java in Action)
+- **Comportamento** parametrizado através de uma função.
+- Um **Tipo Função** = Interface com 1 método (_Interface Funcional_)
+- Introdução às **Expressões Lambda** como representação de **métodos anónimos** (Cap 3 -- Modern Java in Action):
+  - Tal como uma _inner classe anónima_ resulta na criação de uma nova classe com um nome atribuído pelo compilador.
+  - Uma **expressão lambda** resulta na criação de um novo método com um nome atribuído pelo compilador (**método anónimo**)
+- A utilização de **expressões lambda** evidencia a **parametrização de comportamento** onde é visível a passagem explícita de **código por parâmetro**.
+
+- `Queries`  - eliminar a dependência do **Modelo de Domínio** com de métodos utilitários genéricos.
+- Distinção entre **parâmetros formais** vs **parâmetros (argumentos) atuais**
+- Noção de **parâmetro de tipo** e **tipo parametrizado** (genérico)
+- **Métodos Genéricos**: Métodos com parâmetros de tipo
+- **Inferência** dos parâmetros de tipo da Expressão Lambda
+
+---
+
+**Recursos**
+
+- Vídeo da aula
+  - [Zoom](https://videoconf-colibri.zoom.us/rec/share/_8YsFerf9HNJZpHR5GWYBaIOJbz0X6a80SUf8_IJyBtoO8eID1N35xbPA8RTh6-8)
+
+- Código da aula
+  - [Commit 1](https://github.com/isel-leic-mpd/MPD-1920v-LI41D/commit/c5d97594605b550377bc037a4014f8018a42cfac)
+  - [Commit 2](https://github.com/isel-leic-mpd/MPD-1920v-LI41D/commit/4a7c7b89d3130573a0f63cab62f11568dde79bde)
+  - [Commit 3](https://github.com/isel-leic-mpd/MPD-1920v-LI41D/commit/e42a9beebdd05f7a67c61d20d71873118f9cb0d8)
+
+- PD [Template method](https://en.wikipedia.org/wiki/Template_method_pattern)
+- PD [Strategy](https://en.wikipedia.org/wiki/Strategy_pattern)
 
 ---
 
